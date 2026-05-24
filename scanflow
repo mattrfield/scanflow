@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Launcher — runs scanflow inside its own virtualenv.
+# Works from any directory and supports sudo:
+#   scanflow 192.168.1.1
+#   sudo scanflow 192.168.1.1 -sS
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV_PYTHON="$SCRIPT_DIR/.venv/bin/python"
+
+if [[ ! -x "$VENV_PYTHON" ]]; then
+  echo "scanflow: virtualenv not found. Run: python3 -m venv .venv && .venv/bin/pip install -e ." >&2
+  exit 1
+fi
+
+exec "$VENV_PYTHON" "$SCRIPT_DIR/scanflow.py" "$@"
