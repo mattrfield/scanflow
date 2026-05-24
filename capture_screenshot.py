@@ -3,6 +3,10 @@ Generate a realistic terminal screenshot as SVG using Rich's record mode.
 Simulates a full scanflow run so we get a representative, reproducible image.
 """
 
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 import time
 from rich.console import Console
 from rich.panel import Panel
@@ -13,18 +17,11 @@ from rich import box
 from rich.columns import Columns
 from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, MofNCompleteColumn, TimeElapsedColumn
 
+from ui.banner import BANNER
+
 WIDTH = 90
 
 console = Console(record=True, width=WIDTH, force_terminal=True)
-
-BANNER = r"""
- ███████╗ ██████╗ █████╗ ███╗   ██╗███████╗██╗      ██████╗ ██╗    ██╗
- ██╔════╝██╔════╝██╔══██╗████╗  ██║██╔════╝██║     ██╔═══██╗██║    ██║
- ███████╗██║     ███████║██╔██╗ ██║█████╗  ██║     ██║   ██║██║ █╗ ██║
- ╚════██║██║     ██╔══██║██║╚████║██╔══╝  ██║     ██║   ██║██║███╗██║
- ███████║╚██████╗██║  ██║██║ ╚███║██║     ███████╗╚██████╔╝╚███╔███╔╝
- ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚══╝╚═╝     ╚══════╝ ╚═════╝  ╚══╝╚══╝
-"""
 
 console.print(Text(BANNER, style="bold cyan"))
 from rich.align import Align

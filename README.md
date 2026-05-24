@@ -2,7 +2,7 @@
 
 A beginner-friendly, colorful network scanner — nmap power, human-scale output.
 
-![scanflow in action](docs/screenshot.svg)
+![scanflow demo](docs/demo.gif)
 
 ---
 
